@@ -1,8 +1,9 @@
-import { useMediaQuery, Box, Drawer } from '@mui/material';
+import { useMediaQuery, Box, Drawer, Typography } from '@mui/material';
 import SidebarItems from './SidebarItems';
 import { Upgrade } from './Updrade';
-import { Sidebar, Logo } from 'react-mui-sidebar';
-import logo from '../../../assets/images/logos/LOGO.png'
+import { Sidebar } from 'react-mui-sidebar';
+
+const brandLogo = '/logo.ico';
 
 const MSidebar = (props) => {
 
@@ -62,9 +63,26 @@ const MSidebar = (props) => {
               showProfile={false}
             >
               {/* ------------------------------------------- */}
-              {/* Logo */}
+              {/* Brand */}
               {/* ------------------------------------------- */}
-              <Logo img={logo} width={'270px'} />
+              <Box
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                gap={1.5}
+                px={2}
+                py={2}
+              >
+                <Box
+                  component="img"
+                  src={brandLogo}
+                  alt="Cosecha Segura logo"
+                  sx={{ height: 32, width: 32, objectFit: 'contain', flexShrink: 0 }}
+                />
+                <Typography variant="h4" fontWeight={700} noWrap>
+                  Cosecha Segura
+                </Typography>
+              </Box>
               <Box>
                 {/* ------------------------------------------- */}
                 {/* Sidebar Items */}
@@ -103,10 +121,27 @@ const MSidebar = (props) => {
         showProfile={false}
       >
         {/* ------------------------------------------- */}
-        {/* Logo */}
+        {/* Brand */}
         {/* ------------------------------------------- */}
 
-        <Logo img={logo} />
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          gap={1.5}
+          px={2}
+          py={2}
+        >
+          <Box
+            component="img"
+            src={brandLogo}
+            alt="Cosecha Segura logo"
+            sx={{ height: 28, width: 28, objectFit: 'contain', flexShrink: 0 }}
+          />
+          <Typography variant="subtitle1" fontWeight={700} noWrap>
+            Cosecha Segura
+          </Typography>
+        </Box>
 
         {/* ------------------------------------------- */}
         {/* Sidebar For Mobile */}

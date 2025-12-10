@@ -34,7 +34,7 @@ const Register2 = () => (
           alignItems="center"
         >
           <Card elevation={9} sx={{ p: 4, zIndex: 1, width: '100%', maxWidth: '500px' }}>
-            <Box display="flex" alignItems="center" justifyContent="center">
+            <Box display="flex" alignItems="center" justifyContent="center" mb={2}>
               <Logo />
             </Box>
             <AuthRegister

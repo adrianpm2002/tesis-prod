@@ -1,5 +1,8 @@
 import {
-  IconAperture, IconCopy, IconLayoutDashboard, IconLogin, IconMoodHappy, IconTypography, IconUserPlus
+  IconAperture,
+  IconCopy,
+  IconLayoutDashboard,
+  IconTypography,
 } from '@tabler/icons-react';
 
 import { uniqueId } from 'lodash';
@@ -12,26 +15,90 @@ const Menuitems = [
 
   {
     id: uniqueId(),
-    title: 'Panel de Control',
+    title: 'Cultivo',
     icon: IconLayoutDashboard,
-    href: '/dashboard',
-  },
-  {
-    navlabel: true,
-    subheader: 'Cultivos',
-  },
-  {
-    id: uniqueId(),
-    title: 'Zona de Cultivos',
-    icon: IconTypography,
-    href: '/zonaCultivo',
+    children: [
+      {
+        id: uniqueId(),
+        title: 'Monitoreo de Cultivos',
+        icon: IconLayoutDashboard,
+        href: '/dashboard',
+      },
+      {
+        id: uniqueId(),
+        title: 'Zona de Cultivos',
+        icon: IconTypography,
+        href: '/zonaCultivo',
+      },
+      {
+        id: uniqueId(),
+        title: 'Mapa de Cultivos',
+        icon: IconTypography,
+        href: '/mapaCultivo',
+      },
+      {
+        id: uniqueId(),
+        title: 'Actividades',
+        icon: IconCopy,
+        href: '/calendario',
+      },
+    ],
   },
 
   {
     id: uniqueId(),
-    title: 'Mapa de Cultivos',
-    icon: IconTypography,
-    href: '/mapaCultivo',
+    title: 'Curado',
+    icon: IconAperture,
+    children: [
+      {
+        id: uniqueId(),
+        title: 'Monitoreo',
+        icon: IconAperture,
+        href: '/curado/monitoreo',
+      },
+      {
+        id: uniqueId(),
+        title: 'Casa de Tabaco',
+        icon: IconAperture,
+        href: '/curado/casa-tabaco',
+      },
+      {
+        id: uniqueId(),
+        title: 'Acciones Automáticas',
+        icon: IconAperture,
+        href: '/curado/acciones',
+      },
+      {
+        id: uniqueId(),
+        title: 'Control Diario',
+        icon: IconAperture,
+        href: '/curado/control-diario',
+      },
+    ],
+  },
+  {
+    id: uniqueId(),
+    title: 'Fermentación',
+    icon: IconAperture,
+    href: '/fermentacion',
+  },
+  {
+    id: uniqueId(),
+    title: 'Selección y Clasificación',
+    icon: IconAperture,
+    href: '/seleccion-clasificacion',
+  },
+  {
+    id: uniqueId(),
+    title: 'Torcido',
+    icon: IconAperture,
+    href: '/torcido',
+  },
+  {
+    id: uniqueId(),
+    title: 'Almacenamiento',
+    icon: IconAperture,
+    href: '/almacenamiento',
   },
 
   
@@ -46,12 +113,6 @@ const Menuitems = [
     title: 'Tabla Mensual',
     icon: IconCopy,
     href: '/tabla',
-  },
-  {
-    id: uniqueId(),
-    title: 'Calendario de Actividades',
-    icon: IconCopy,
-    href: '/calendario',
   },
   {
     id: uniqueId(),
@@ -84,38 +145,6 @@ const Menuitems = [
   },
 
 
-  /*{
-    navlabel: true,
-    subheader: 'Auth',
-  },
-  {
-    id: uniqueId(),
-    title: 'Login',
-    icon: IconLogin,
-    href: '/auth/login',
-  },
-  {
-    id: uniqueId(),
-    title: 'Register',
-    icon: IconUserPlus,
-    href: '/auth/register',
-  },
-  {
-    navlabel: true,
-    subheader: 'Extra',
-  },
-  {
-    id: uniqueId(),
-    title: 'Icons',
-    icon: IconMoodHappy,
-    href: '/icons',
-  },
-  {
-    id: uniqueId(),
-    title: 'Sample Page',
-    icon: IconAperture,
-    href: '/sample-page',
-  },*/
 ];
 
 export default Menuitems;

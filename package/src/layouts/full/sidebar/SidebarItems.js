@@ -4,6 +4,7 @@ import { useLocation } from 'react-router';
 import { Box, List } from '@mui/material';
 import NavItem from './NavItem';
 import NavGroup from './NavGroup/NavGroup';
+import NavCollapse from './NavCollapse';
 
 const SidebarItems = () => {
   const { pathname } = useLocation();
@@ -19,11 +20,15 @@ const SidebarItems = () => {
 
             // {/********If Sub Menu**********/}
             /* eslint no-else-return: "off" */
-          } else {
+          }
+          if (item.children) {
             return (
-              <NavItem item={item} key={item.id} pathDirect={pathDirect} />
+              <NavCollapse item={item} key={item.id} pathDirect={pathDirect} />
             );
           }
+          return (
+            <NavItem item={item} key={item.id} pathDirect={pathDirect} />
+          );
         })}
       </List>
     </Box>

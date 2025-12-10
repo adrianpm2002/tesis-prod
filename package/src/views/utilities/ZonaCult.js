@@ -232,11 +232,11 @@ const initialParametros = {
 };
 
 const validationSchema = Yup.object({
-    nombre: Yup.string().required('El nombre es obligatorio'),
+    nombre: Yup.string().required('El tipo de tabaco es obligatorio'),
     cantidad_plantas: Yup.number()
         .typeError('Debe ser un número')
         .min(0, 'No puede ser un número negativo')
-        .required('La cantidad de plantas es obligatoria'),
+        .required('La cantidad de posturas es obligatoria'),
     fecha_cultivo: Yup.date()
         .typeError('Debe seleccionar una fecha válida')
         .required('La fecha de cultivo es obligatoria'),
@@ -431,8 +431,8 @@ const ZonaCultivo = () => {
     const columnHelper = createColumnHelper();
     const columns = useMemo(
         () => [
-            columnHelper.accessor('nombre', { header: 'Nombre' }),
-            columnHelper.accessor('cantidad_plantas', { header: 'Plantas' }),
+            columnHelper.accessor('nombre', { header: 'Tipo de Tabaco' }),
+            columnHelper.accessor('cantidad_plantas', { header: 'Posturas' }),
             columnHelper.accessor('fecha_cultivo', {
                 header: 'Fecha de Cultivo',
                 cell: info => info.getValue() ? new Date(info.getValue()).toLocaleDateString('es-ES') : '',
@@ -540,7 +540,7 @@ const ZonaCultivo = () => {
                         <Stack spacing={2}>
                             <TextField
                                 fullWidth
-                                label="Nombre"
+                                label="Tipo de Tabaco"
                                 name="nombre"
                                 value={formik.values.nombre}
                                 onChange={formik.handleChange}
@@ -551,7 +551,7 @@ const ZonaCultivo = () => {
                             <TextField
                                 fullWidth
                                 type="number"
-                                label="Cantidad de Plantas"
+                                label="Cantidad de Posturas"
                                 name="cantidad_plantas"
                                 value={formik.values.cantidad_plantas}
                                 onChange={formik.handleChange}

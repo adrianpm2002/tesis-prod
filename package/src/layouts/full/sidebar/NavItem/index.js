@@ -1,40 +1,41 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { NavLink } from 'react-router-dom';
-// mui imports
 import {
   ListItemIcon,
   ListItem,
   List,
   styled,
   ListItemText,
-  useTheme
+  useTheme,
 } from '@mui/material';
 
-const NavItem = ({ item, level, pathDirect, onClick }) => {
+const NavItem = ({ item, level = 1, pathDirect, onClick }) => {
   const Icon = item.icon;
   const theme = useTheme();
   const itemIcon = <Icon stroke={1.5} size="1.3rem" />;
+
+  const successColor = theme.palette?.success?.main || '#2e7d32';
+  const successBg = theme.palette?.success?.light || '#e8f5e9';
 
   const ListItemStyled = styled(ListItem)(() => ({
     whiteSpace: 'nowrap',
     marginBottom: '2px',
     padding: '8px 10px',
     borderRadius: '8px',
+    paddingLeft: `${10 + level * 12}px`,
     backgroundColor: level > 1 ? 'transparent !important' : 'inherit',
-    color:
-      theme.palette.text.secondary,
-    paddingLeft: '10px',
+    color: theme.palette.text.secondary,
     '&:hover': {
-      backgroundColor: theme.palette.primary.light,
-      color: theme.palette.primary.main,
+      backgroundColor: level > 1 ? successBg : theme.palette.primary.light,
+      color: level > 1 ? successColor : theme.palette.primary.main,
     },
     '&.Mui-selected': {
-      color: 'white',
-      backgroundColor: theme.palette.primary.main,
+      color: level > 1 ? successColor : 'white',
+      backgroundColor: level > 1 ? successBg : theme.palette.primary.main,
       '&:hover': {
-        backgroundColor: theme.palette.primary.main,
-        color: 'white',
+        backgroundColor: level > 1 ? successBg : theme.palette.primary.main,
+        color: level > 1 ? successColor : 'white',
       },
     },
   }));
@@ -72,6 +73,7 @@ NavItem.propTypes = {
   item: PropTypes.object,
   level: PropTypes.number,
   pathDirect: PropTypes.any,
+  onClick: PropTypes.func,
 };
 
 export default NavItem;

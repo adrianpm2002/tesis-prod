@@ -52,8 +52,8 @@ describe('ZonaCultivo Component', () => {
     render(<ZonaCultivo />);
     fireEvent.click(screen.getByText(/Agregar Zona de Cultivo/i));
 
-    fireEvent.change(screen.getByLabelText(/Nombre/i), { target: { value: 'Nuevo Cultivo' } });
-    fireEvent.change(screen.getByLabelText(/Cantidad de Plantas/i), { target: { value: 100 } });
+    fireEvent.change(screen.getByLabelText(/Tipo de Tabaco/i), { target: { value: 'Nuevo Cultivo' } });
+    fireEvent.change(screen.getByLabelText(/Cantidad de Posturas/i), { target: { value: 100 } });
     fireEvent.change(screen.getByLabelText(/Fecha de Cultivo/i), { target: { value: '2025-06-01' } });
     fireEvent.change(screen.getByLabelText(/Tiempo de Cultivo/i), { target: { value: 60 } });
     fireEvent.click(screen.getByText(/Siguiente/i));

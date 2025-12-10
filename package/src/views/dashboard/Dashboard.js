@@ -3,7 +3,7 @@ import { Grid, Box, MenuItem, FormControl, InputLabel, Select, Typography, Butto
 import { useNavigate } from 'react-router-dom';
 import PageContainer from 'src/components/container/PageContainer';
 import { useZonas } from '../../context/ZonaContext';
-import Logo from 'src/assets/images/logos/LOGO.png'; 
+import Logo from 'src/assets/images/logos/logo-tabaco.png'; 
 
 // Components
 import SalesOverview from './components/SalesOverview';
@@ -111,7 +111,7 @@ const Dashboard = () => {
           <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" height="80vh">
             <img src={Logo} alt="Logo" style={{ width: '200px', marginBottom: '20px' }} />
             <Typography variant="h4" sx={{ color: 'gray', textAlign: 'center', marginBottom: '20px' }}>
-              Bienvenido al Sistema de Monitoreo Agrícola
+              Bienvenido al sistema de Producción del Tabaco
             </Typography>
             <Typography variant="body1" sx={{ color: 'gray', textAlign: 'center', marginBottom: '40px' }}>
               Registra una nueva zona de cultivo para comenzar a gestionar tus campos y monitorear los datos de tus cultivos.

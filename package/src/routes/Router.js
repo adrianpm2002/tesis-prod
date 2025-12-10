@@ -23,6 +23,11 @@ const Sensores = Loadable(lazy(() => import('../views/sample-page/Sensores')))
 const TablaMesual = Loadable(lazy(() => import('../views/utilities/TablaMensual')));
 const Calendario = Loadable(lazy(() => import('../views/utilities/Calendario')));
 const GraficoTendencia = Loadable(lazy(() => import('../views/utilities/GraficoTendencia')));
+const ModuleEnProduccion = Loadable(lazy(() => import('../views/utilities/ModuleEnProduccion')));
+const MonitoreoAmbiental = Loadable(lazy(() => import('../views/curado/MonitoreoAmbiental')));
+const CasaTabaco = Loadable(lazy(() => import('../views/curado/CasaTabaco')));
+const AccionesAutomaticas = Loadable(lazy(() => import('../views/curado/AccionesAutomaticas')));
+const ControlDiario = Loadable(lazy(() => import('../views/curado/ControlDiario')));
 
 
 const Router = [
@@ -40,6 +45,15 @@ const Router = [
       { path: '/tabla', exact: true, element: <ProtectedRoute><TablaMesual /></ProtectedRoute> },
       { path: '/calendario', exact: true, element: <ProtectedRoute><Calendario /></ProtectedRoute> },
       { path: '/graficos', exact: true, element: <ProtectedRoute><GraficoTendencia /></ProtectedRoute> },
+      { path: '/curado', exact: true, element: <ProtectedRoute><ModuleEnProduccion /></ProtectedRoute> },
+      { path: '/curado/monitoreo', exact: true, element: <ProtectedRoute><MonitoreoAmbiental /></ProtectedRoute> },
+      { path: '/curado/casa-tabaco', exact: true, element: <ProtectedRoute><CasaTabaco /></ProtectedRoute> },
+      { path: '/curado/acciones', exact: true, element: <ProtectedRoute><AccionesAutomaticas /></ProtectedRoute> },
+      { path: '/curado/control-diario', exact: true, element: <ProtectedRoute><ControlDiario /></ProtectedRoute> },
+      { path: '/fermentacion', exact: true, element: <ProtectedRoute><ModuleEnProduccion /></ProtectedRoute> },
+      { path: '/seleccion-clasificacion', exact: true, element: <ProtectedRoute><ModuleEnProduccion /></ProtectedRoute> },
+      { path: '/torcido', exact: true, element: <ProtectedRoute><ModuleEnProduccion /></ProtectedRoute> },
+      { path: '/almacenamiento', exact: true, element: <ProtectedRoute><ModuleEnProduccion /></ProtectedRoute> },
       { path: '/ui/typography', exact: true, element: <ProtectedRoute><TypographyPage /></ProtectedRoute> },
       { path: '/ui/shadow', exact: true, element: <Shadow /> },
       { path: '*', element: <Navigate to="/auth/404" /> },

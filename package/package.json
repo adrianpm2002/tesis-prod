@@ -11,7 +11,7 @@
     "start:backend": "node backend/index.js",
     "start:arduino": "node backend/server.js",
     "start:all": "concurrently \"npm run start:backend\" \"npm run start:arduino\" \"npm run dev\""
-  }, 
+  },
   "dependencies": {
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
@@ -58,6 +58,7 @@
   "devDependencies": {
     "@types/react": "^18.2.15",
     "@vitejs/plugin-react": "^4.0.3",
+    "concurrently": "^9.2.1",
     "eslint": "^8.45.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",

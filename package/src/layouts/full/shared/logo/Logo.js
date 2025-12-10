@@ -1,26 +1,28 @@
 import { Link } from "react-router-dom";
-import { styled } from "@mui/material";
-import darkLogo from "src/assets/images/logos/LOGO.png"; // Importa el nuevo logo
+import { styled, Box } from "@mui/material";
+import darkLogo from "src/assets/images/logos/logo-tabaco.png";
 
 const LinkStyled = styled(Link)(() => ({
-  height: "70px",
-  width: "200px",
-  overflow: "hidden",
-  display: "block",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "100%",
+  maxWidth: 240,
+  padding: "8px 0",
+  textDecoration: "none",
 }));
 
 const Logo = () => {
   return (
-    <LinkStyled
-      to="/"
-      height={90}
-      style={{
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
-      <img src={darkLogo} alt="Dark Logo" style={{ height: "60px" }} />
-    </LinkStyled>
+    <Box display="flex" justifyContent="center" alignItems="center" width="100%">
+      <LinkStyled to="/">
+        <img
+          src={darkLogo}
+          alt="Logo tabaco"
+          style={{ width: "100%", height: "auto", objectFit: "contain" }}
+        />
+      </LinkStyled>
+    </Box>
   );
 };
 
